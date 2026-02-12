@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- iOS Safari Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Assessment Matematika">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="HandheldFriendly" content="true">
+    
+    <title>Assessment Relasi dan Fungsi - Kelas 8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        /* iOS Safari Fixes */
+        body {
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+            background-color: #f5f7fa;
+        }
+        
+        button {
+            -webkit-appearance: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        input[type="radio"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #007bff;
+            border-radius: 50%;
+            margin-right: 10px;
+            position: relative;
+            outline: none;
+            flex-shrink: 0;
+        }
+        
+        input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 10px;
+            height: 10px;
+            background-color: #007bff;
+            border-radius: 50%;
+        }
+        
+        input[type="radio"]:active {
+            transform: scale(0.95);
+        }
+        
+        input, textarea {
+            -webkit-appearance: none;
+            -webkit-tap-highlight-color: transparent;
+            font-size: 16px; /* Prevent iOS zoom */
+        }
+        
+        textarea {
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        header {
+            background-color: #00CED1;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 100;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 80px;
+        }
+        .password-page, .input-page, .question-page, .result-page, .loading-page, .error-page, .blocked-page, .violation-page {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+        h1, h2, h3 {
+            color: #00CED1;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .question-container {
+            margin-bottom: 30px;
+        }
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 18px;
+            line-height: 1.5;
+            padding: 15px;
+            background: #f8fdff;
+            border-radius: 8px;
+            border-left: 4px solid #00CED1;
+        }
+        .options-container {
+            margin-top: 15px;
+        }
+        .option {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: flex-start;
+            padding: 14px 16px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            transition: all 0.2s;
+            min-height: 44px; /* iOS minimum touch target */
+        }
+        .option:hover {
+            background: #f0f9ff;
+            transform: translateX(3px);
+        }
+        .option input[type="radio"] {
+            margin-top: 3px;
+            margin-right: 14px;
+        }
+        .option-label {
+            flex: 1;
+            font-size: 16px;
+            line-height: 1.5;
+            padding-top: 2px;
+        }
+        .essay-container textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        button {
+            padding: 16px 28px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-height: 50px; /* iOS minimum touch target */
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+        button:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .prev-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            flex: 1;
+            min-width: 140px;
+        }
+        .next-btn {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            flex: 1;
+            min-width: 140px;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            flex: 2;
+            min-width: 200px;
+        }
+        .warning-btn {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+            color: #000;
+            width: 100%;
+        }
+        .violation-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            width: 100%;
+        }
+        .password-input {
+            width: 100%;
+            padding: 16px;
+            margin: 15px 0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 17px;
+            line-height: 1.4;
+        }
+        .result-container, .error-container, .blocked-container, .violation-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .score-display {
+            font-size: 60px;
+            font-weight: bold;
+            color: #00CED1;
+            margin: 25px 0;
+            text-shadow: 0 2px 6px rgba(0,206,209,0.3);
+        }
+        .violation-display {
+            font-size: 42px;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 25px 0;
+            background: #fff5f5;
+            padding: 35px;
+            border-radius: 20px;
+            border: 4px solid #ff6b6b;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+        }
+        .error-display {
+            font-size: 26px;
+            font-weight: bold;
+            color: #dc3545;
+            margin: 25px 0;
+            background: #fff5f5;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 6px solid #dc3545;
+        }
+        .blocked-display {
+            font-size: 26px;
+            font-weight: bold;
+            color: #6c757d;
+            margin: 25px 0;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 6px solid #6c757d;
+        }
+        .error-details, .blocked-details, .violation-details {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.6;
+            max-height: 350px;
+            overflow-y: auto;
+            border: 1px solid #e9ecef;
+        }
+        .progress-bar {
+            width: 100%;
+            background: #e9ecef;
+            border-radius: 12px;
+            margin: 25px 0;
+            overflow: hidden;
+            height: 12px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00CED1, #20b2aa);
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 12px;
+        }
+        .hidden {
+            display: none;
+        }
+        .loading-page {
+            text-align: center;
+            padding: 70px 20px 40px;
+        }
+        .spinner {
+            border: 6px solid rgba(0, 206, 209, 0.2);
+            border-top: 6px solid #00CED1;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 25px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .status-message {
+            font-size: 20px;
+            color: #333;
+            margin-top: 25px;
+            font-weight: 500;
+        }
+        .warning-message {
+            background: #fff8e6;
+            border-left: 6px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 10px;
+            font-size: 16px;
+            line-height: 1.6;
+            box-shadow: 0 2px 8px rgba(255,193,7,0.2);
+        }
+        .info-box {
+            background: #e6f7ff;
+            border-left: 6px solid #0c5460;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .security-warning {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.5;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .security-warning::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(30deg);
+        }
+        .security-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .security-overlay.active {
+            display: flex;
+        }
+        .security-overlay-content {
+            background: white;
+            padding: 45px 30px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+            position: relative;
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .security-overlay h2 {
+            color: #ff4444;
+            margin-bottom: 25px;
+            font-size: 32px;
+            text-shadow: 0 2px 6px rgba(255,68,68,0.3);
+        }
+        .security-overlay p {
+            margin: 18px 0;
+            font-size: 19px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .security-counter {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff4444;
+            margin: 25px 0;
+            background: #fff0f0;
+            padding: 20px;
+            border-radius: 15px;
+            border: 3px dashed #ffaaaa;
+        }
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9998;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+        .security-status {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 68, 68, 0.95);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: bold;
+            z-index: 10000;
+            display: none;
+            box-shadow: 0 4px 15px rgba(255,68,68,0.4);
+            animation: pulseStatus 2s infinite;
+        }
+        @keyframes pulseStatus {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,68,68,0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255,68,68,0); }
+        }
+        .security-status.active {
+            display: block;
+        }
+        
+        /* iOS specific fixes */
+        @media (max-width: 414px) {
+            .container {
+                padding: 15px;
+                margin: 10px;
+            }
+            .question-text {
+                font-size: 17px;
+                padding: 12px;
+            }
+            .option {
+                padding: 12px 14px;
+                margin-bottom: 15px;
+            }
+            .option input[type="radio"] {
+                width: 24px;
+                height: 24px;
+                margin-right: 12px;
+            }
+            .option-label {
+                font-size: 16px;
+            }
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            button {
+                width: 100%;
+                padding: 18px;
+                font-size: 18px;
+            }
+            .score-display {
+                font-size: 50px;
+            }
+            .security-overlay-content {
+                padding: 35px 25px;
+            }
+            .security-overlay h2 {
+                font-size: 28px;
+            }
+            .security-counter {
+                font-size: 28px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ASSESMENT RELASI DAN FUNGSI</h1>
+        <p>Kelas 8 Semester 2 - Matematika</p>
+    </header>
+    
+    <div class="security-status" id="securityStatus">
+        ⚠️ KEAMANAN AKTIF
+    </div>
+    
+    <div class="security-overlay" id="securityOverlay">
+        <div class="security-overlay-content">
+            <h2>🔒 PERINGATAN KEAMANAN</h2>
+            <p style="font-size: 22px; font-weight: bold; color: #ff4444;">JANGAN BUKA TAB/BROWSER LAIN!</p>
+            <p style="margin-top: 25px; font-size: 19px;">Assessment ini menggunakan sistem keamanan ketat.</p>
+            <p style="font-size: 20px; font-weight: bold; color: #ff4444; margin: 15px 0;">Jika membuka tab/browser lain → NILAI OTOMATIS NOL!</p>
+            <div class="security-counter" id="violationCounter">Pelanggaran: 0/5</div>
+            <button onclick="closeSecurityOverlay()" class="next-btn" style="margin-top: 25px; padding: 18px 45px; font-size: 20px;">Mengerti, Mulai Assessment</button>
+        </div>
+    </div>
+    
+    <div class="modal-backdrop" id="violationModal">
+        <div class="modal-content">
+            <h3 style="color: #ff4444; margin-bottom: 20px; font-size: 24px;">⚠️ PERINGATAN PELANGGARAN</h3>
+            <p id="violationMessage" style="font-size: 19px; margin-bottom: 20px;">Anda telah membuka tab/browser lain.</p>
+            <p style="margin-top: 15px; font-weight: bold; font-size: 18px;">Sisa peringatan: <span id="remainingWarnings" style="color: #ff4444; font-size: 22px;">4</span></p>
+            <button onclick="closeViolationModal()" class="violation-btn" style="margin-top: 25px; padding: 18px; font-size: 19px;">Kembali ke Assessment</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Password Page -->
+        <div id="passwordPage" class="password-page active">
+            <h2>Masukkan Password</h2>
+            <div class="security-warning">
+                ⚠️ <strong>PERINGATAN KEAMANAN:</strong><br>
+                Assessment ini menggunakan sistem anti-cheating.<br>
+                Jika Anda membuka tab/browser lain selama mengerjakan, assessment akan OTOMATIS DIBATALKAN dan Anda akan mendapat NILAI NOL.
+            </div>
+            <p style="font-size: 18px; margin: 25px 0; text-align: center;">Silakan masukkan password untuk mengakses assessment ini</p>
+            <input type="password" id="passwordInput" class="password-input" placeholder="Masukkan password..." autocapitalize="none" autocorrect="off" spellcheck="false">
+            <button onclick="checkPassword()" class="submit-btn" style="width: 100%; margin-top: 10px;">MASUK</button>
+        </div>
+        
+        <!-- Input Data Page -->
+        <div id="inputPage" class="input-page">
+            <h2>Data Peserta</h2>
+            <div class="security-warning">
+                ⚠️ <strong>PERINGATAN KEAMANAN:</strong><br>
+                • Jangan membuka tab/browser lain selama assessment<br>
+                • Jangan minimize browser<br>
+                • Jangan switch ke aplikasi lain terlalu lama<br>
+                • Pelanggaran akan menyebabkan nilai NOL
+            </div>
+            <div class="warning-message">
+                ⚠️ <strong>PENTING:</strong> Anda hanya memiliki <strong>SATU KALI</strong> kesempatan untuk mengerjakan assessment ini.
+                Setelah dikirim, Anda tidak dapat mengerjakan ulang.
+            </div>
+            <div class="form-group">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda" autocapitalize="words">
+            </div>
+            <div class="form-group">
+                <label for="nisn">NISN:</label>
+                <input type="text" id="nisn" placeholder="Masukkan NISN Anda" inputmode="numeric" onblur="checkParticipantStatus()">
+            </div>
+            <div class="form-group">
+                <label for="kelas">Kelas:</label>
+                <input type="text" id="kelas" placeholder="Contoh: 8A" maxlength="5">
+            </div>
+            <div id="nisnStatus" class="info-box" style="display:none;"></div>
+            <button onclick="startAssessment()" class="next-btn" style="width: 100%; margin-top: 10px;">MULAI ASSESSMENT</button>
+        </div>
+        
+        <!-- Question Page -->
+        <div id="questionPage" class="question-page">
+            <div class="security-warning">
+                ⚠️ <strong>KEAMANAN AKTIF:</strong> Jangan buka tab/browser lain! Pelanggaran = Nilai NOL
+            </div>
+            <div class="warning-message">
+                ⚠️ <strong>PERHATIAN:</strong> Ini adalah satu-satunya kesempatan Anda.
+                Setelah mengklik "Kirim Jawaban", Anda tidak dapat mengerjakan ulang.
+            </div>
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+            <div id="questionContainer" class="question-container">
+                <!-- Questions will be inserted here by JavaScript -->
+            </div>
+            <div class="navigation-buttons">
+                <button id="prevBtn" class="prev-btn" onclick="prevQuestion()">Sebelumnya</button>
+                <button id="nextBtn" class="next-btn" onclick="nextQuestion()">Selanjutnya</button>
+                <button id="submitBtn" class="submit-btn hidden" onclick="submitAssessment()">KIRIM JAWABAN</button>
+            </div>
+        </div>
+        
+        <!-- Loading Page -->
+        <div id="loadingPage" class="loading-page">
+            <div class="spinner"></div>
+            <h2>Mengirim Data...</h2>
+            <p class="status-message">Mohon tunggu, data sedang diproses dan disimpan ke spreadsheet.</p>
+        </div>
+        
+        <!-- Error Page -->
+        <div id="errorPage" class="error-page">
+            <div class="error-container">
+                <h2>❌ Terjadi Kesalahan</h2>
+                <div class="error-display" id="errorMessage">Kesalahan tidak diketahui</div>
+                <div class="error-details" id="errorDetails"></div>
+                <button onclick="retrySubmit()" class="next-btn" style="margin-top: 25px;">Coba Lagi</button>
+                <button onclick="location.reload()" class="prev-btn" style="margin-top: 15px;">Kembali ke Awal</button>
+            </div>
+        </div>
+        
+        <!-- Blocked Page (Sudah Pernah Mengerjakan) -->
+        <div id="blockedPage" class="blocked-page">
+            <div class="blocked-container">
+                <h2>🔒 Assessment Sudah Dikerjakan</h2>
+                <div class="blocked-display">
+                    Anda sudah pernah mengerjakan assessment ini.
+                </div>
+                <div class="blocked-details">
+                    <p><strong>NISN:</strong> <span id="blockedNisn"></span></p>
+                    <p><strong>Skor Sebelumnya:</strong> <span id="blockedScore"></span></p>
+                    <p><strong>Tanggal:</strong> <span id="blockedDate"></span></p>
+                    <p style="margin-top: 20px; font-weight: bold; color: #dc3545; font-size: 17px;">
+                        ⚠️ Anda hanya memiliki satu kesempatan untuk mengerjakan assessment ini.
+                    </p>
+                </div>
+                <button onclick="location.reload()" class="warning-btn" style="margin-top: 30px;">Kembali ke Awal</button>
+            </div>
+        </div>
+        
+        <!-- Violation Page (Pelanggaran Keamanan) -->
+        <div id="violationPage" class="violation-page">
+            <div class="violation-container">
+                <h2>🔒 ASSESSMENT DIBATALKAN</h2>
+                <div class="violation-display">
+                    NILAI: 0
+                </div>
+                <div class="violation-details">
+                    <p style="font-size: 20px; font-weight: bold; color: #ff4444; margin-bottom: 15px;">
+                        ⚠️ PELANGGARAN KEAMANAN TERDETEKSI
+                    </p>
+                    <p id="violationReason" style="font-size: 18px; margin-bottom: 20px;">Anda telah membuka tab/browser lain selama assessment.</p>
+                    <p style="margin-top: 15px; font-size: 17px;">
+                        <strong>Penjelasan:</strong><br>
+                        Assessment ini menggunakan sistem keamanan ketat untuk mencegah kecurangan.<br>
+                        Membuka tab/browser lain dianggap sebagai upaya untuk mencari jawaban.
+                    </p>
+                    <p style="margin-top: 20px; background: #ffebee; padding: 15px; border-radius: 10px; font-weight: bold; font-size: 16px;">
+                        <strong>Catatan:</strong> Anda hanya memiliki satu kesempatan.
+                        Assessment ini telah dibatalkan dan diberi nilai NOL.
+                    </p>
+                </div>
+                <button onclick="location.reload()" class="violation-btn" style="margin-top: 30px; padding: 18px; font-size: 19px;">Kembali ke Awal</button>
+            </div>
+        </div>
+        
+        <!-- Result Page -->
+        <div id="resultPage" class="result-page">
+            <div class="result-container">
+                <h2>✅ Hasil Assessment</h2>
+                <div class="score-display" id="finalScore">0</div>
+                <p style="font-size: 22px; color: #555; margin-bottom: 30px;">Skor Akhir Anda</p>
+                <div id="resultDetails" style="margin: 30px 0; text-align: left; font-size: 18px;">
+                    <p><strong>Nama:</strong> <span id="resultNama"></span></p>
+                    <p><strong>NISN:</strong> <span id="resultNisn"></span></p>
+                    <p><strong>Kelas:</strong> <span id="resultKelas"></span></p>
+                    <p><strong>Jawaban Benar:</strong> <span id="resultCorrect"></span> dari 35 soal</p>
+                    <p style="margin-top: 25px; padding: 20px; background: #d4edda; border-radius: 12px; border-left: 6px solid #28a745; font-size: 17px;">
+                        <strong>ℹ️ Catatan:</strong> Assessment ini hanya dapat dikerjakan satu kali.
+                        Skor Anda telah tersimpan di sistem.
+                    </p>
+                </div>
+                <button onclick="viewSpreadsheet()" class="next-btn" style="width: 100%; max-width: 350px; margin: 15px auto;">📊 Lihat Spreadsheet</button>
+                <button onclick="confirmReset()" class="prev-btn" style="width: 100%; max-width: 350px; margin: 15px auto;">🏠 Kembali ke Awal</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ============================================
+        // KONFIGURASI KEAMANAN
+        // ============================================
+        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyRZXo-43r7B9ezLUqV7Of_7RED9AGJ2rSei-Zm8iq6sXo6wVcVHZyH7FdDdeO2NwFcMw/exec';
+        const DEBUG_MODE = false;
+        const MAX_TAB_SWITCHES = 5;
+        const MAX_BLUR_TIME = 60000;
+        const MAX_BLUR_COUNT = 3;
+        const MAX_VIOLATIONS = 5;
+        
+        // ============================================
+        // VARIABEL KEAMANAN
+        // ============================================
+        let securitySession = {
+            sessionId: generateSessionId(),
+            startTime: new Date().toISOString(),
+            tabSwitches: 0,
+            blurCount: 0,
+            maxBlurTime: 0,
+            violations: 0,
+            violationLogs: [],
+            browserInfo: getBrowserInfo(),
+            isActive: true
+        };
+        
+        let blurStartTime = null;
+        let violationModalShown = false;
+        let securityOverlayShown = false;
+        
+        // ============================================
+        // SOAL-SOAL
+        // ============================================
+        const multipleChoiceQuestions = [
+            {
+                question: "Relasi dari himpunan A ke himpunan B adalah...",
+                options: ["Pasangan terurut (a,b) dengan a∈A dan b∈B", "Himpunan bagian dari A×B", "Aturan yang menghubungkan anggota A dengan anggota B", "Semua jawaban benar"],
+                correct: 3
+            },
+            {
+                question: "Fungsi adalah relasi yang...",
+                options: ["Setiap anggota domain dipasangkan dengan tepat satu anggota kodomain", "Setiap anggota kodomain dipasangkan dengan tepat satu anggota domain", "Memiliki domain dan kodomain yang sama", "Tidak memiliki pasangan terurut"],
+                correct: 0
+            },
+            {
+                question: "Jika f(x) = 2x + 3, maka nilai f(4) adalah...",
+                options: ["8", "11", "14", "7"],
+                correct: 1
+            },
+            {
+                question: "Domain dari fungsi f(x) = √(x-2) adalah...",
+                options: ["x ≥ 2", "x ≤ 2", "x > 2", "x < 2"],
+                correct: 0
+            },
+            {
+                question: "Korespondensi satu-satu terjadi ketika...",
+                options: ["Setiap anggota domain memiliki tepat satu pasangan di kodomain", "Setiap anggota kodomain memiliki tepat satu pasangan di domain", "Domain dan kodomain memiliki jumlah anggota yang sama", "Semua jawaban benar"],
+                correct: 3
+            },
+            {
+                question: "Jika f(x) = 3x - 5 dan g(x) = 2x + 1, maka (f∘g)(x) =...",
+                options: ["6x - 2", "6x - 4", "6x + 2", "6x + 4"],
+                correct: 0
+            },
+            {
+                question: "Fungsi linear memiliki bentuk umum...",
+                options: ["f(x) = ax² + bx + c", "f(x) = ax + b", "f(x) = a/x", "f(x) = a^x"],
+                correct: 1
+            },
+            {
+                question: "Gradien dari fungsi f(x) = 4x - 7 adalah...",
+                options: ["4", "-7", "7", "-4"],
+                correct: 0
+            },
+            {
+                question: "Titik potong sumbu y dari fungsi f(x) = 2x + 3 adalah...",
+                options: ["(0,2)", "(0,3)", "(2,0)", "(3,0)"],
+                correct: 1
+            },
+            {
+                question: "Jika f(x) = x² - 4, maka nilai f(-2) adalah...",
+                options: ["0", "-4", "4", "-8"],
+                correct: 0
+            },
+            {
+                question: "Relasi 'kurang dari' pada himpunan bilangan asli bersifat...",
+                options: ["Refleksif", "Simetris", "Transitif", "Ekuivalen"],
+                correct: 2
+            },
+            {
+                question: "Fungsi f(x) = |x| disebut fungsi...",
+                options: ["Linear", "Kuadrat", "Mutlak", "Eksponensial"],
+                correct: 2
+            },
+            {
+                question: "Jika f(x) = 2x + 1 dan f(a) = 7, maka nilai a adalah...",
+                options: ["2", "3", "4", "5"],
+                correct: 1
+            },
+            {
+                question: "Range dari fungsi f(x) = x² dengan domain {1,2,3} adalah...",
+                options: ["{1,2,3}", "{1,4,9}", "{2,4,6}", "{0,1,4}"],
+                correct: 1
+            },
+            {
+                question: "Fungsi identitas didefinisikan sebagai...",
+                options: ["f(x) = 0", "f(x) = 1", "f(x) = x", "f(x) = x²"],
+                correct: 2
+            },
+            {
+                question: "Jika f(x) = 3x dan g(x) = x + 2, maka (g∘f)(x) =...",
+                options: ["3x + 2", "3x + 6", "x + 5", "3x² + 6x"],
+                correct: 0
+            },
+            {
+                question: "Fungsi konstan memiliki gradien...",
+                options: ["0", "1", "-1", "Tidak terdefinisi"],
+                correct: 0
+            },
+            {
+                question: "Titik potong sumbu x dari f(x) = 2x - 6 adalah...",
+                options: ["(0,3)", "(3,0)", "(0,-3)", "(-3,0)"],
+                correct: 1
+            },
+            {
+                question: "Jika f(x) = x² + 2x + 1, maka f(-1) =...",
+                options: ["0", "1", "2", "4"],
+                correct: 0
+            },
+            {
+                question: "Fungsi f(x) = 1/x tidak terdefinisi untuk x =...",
+                options: ["0", "1", "-1", "2"],
+                correct: 0
+            },
+            {
+                question: "Komposisi fungsi (f∘g)(x) berarti...",
+                options: ["f(g(x))", "g(f(x))", "f(x) + g(x)", "f(x) × g(x)"],
+                correct: 0
+            },
+            {
+                question: "Jika f(x) = 2x - 3 dan f⁻¹(x) adalah inversnya, maka f⁻¹(5) =...",
+                options: ["3", "4", "5", "6"],
+                correct: 1
+            },
+            {
+                question: "Fungsi kuadrat f(x) = ax² + bx + c memiliki grafik berbentuk...",
+                options: ["Garis lurus", "Parabola", "Lingkaran", "Hiperbola"],
+                correct: 1
+            },
+            {
+                question: "Diskriminan dari fungsi kuadrat f(x) = x² - 4x + 4 adalah...",
+                options: ["0", "4", "8", "16"],
+                correct: 0
+            },
+            {
+                question: "Jika f(x) = 3x + 2 dan g(x) = x - 1, maka f(g(2)) =...",
+                options: ["5", "6", "7", "8"],
+                correct: 2
+            },
+            {
+                question: "Fungsi f(x) = √x memiliki domain...",
+                options: ["x ≥ 0", "x ≤ 0", "x > 0", "x < 0"],
+                correct: 0
+            },
+            {
+                question: "Jika f(x) = x² dan g(x) = 2x, maka (f+g)(x) =...",
+                options: ["x² + 2x", "x² - 2x", "2x²", "3x²"],
+                correct: 0
+            },
+            {
+                question: "Titik puncak dari f(x) = x² - 4x + 3 adalah...",
+                options: ["(2,-1)", "(-2,1)", "(2,1)", "(-2,-1)"],
+                correct: 0
+            },
+            {
+                question: "Fungsi f(x) = 2^x disebut fungsi...",
+                options: ["Linear", "Kuadrat", "Eksponensial", "Logaritma"],
+                correct: 2
+            },
+            {
+                question: "Jika f(x) = log₂(x), maka f(8) =...",
+                options: ["2", "3", "4", "8"],
+                correct: 1
+            },
+            {
+                question: "Fungsi trigonometri dasar adalah...",
+                options: ["sin, cos, tan", "log, ln, exp", "+, -, ×", "√, ³√, ⁴√"],
+                correct: 0
+            },
+            {
+                question: "Perioda dari fungsi f(x) = sin(x) adalah...",
+                options: ["π", "2π", "π/2", "4π"],
+                correct: 1
+            },
+            {
+                question: "Jika f(x) = x³, maka f(-2) =...",
+                options: ["-8", "-6", "6", "8"],
+                correct: 0
+            },
+            {
+                question: "Fungsi f(x) = 1/(x-2) tidak terdefinisi untuk x =...",
+                options: ["0", "1", "2", "3"],
+                correct: 2
+            },
+            {
+                question: "Jika f(x) = 2x + 1 dan g(x) = x², maka (f∘g)(2) =...",
+                options: ["5", "7", "9", "11"],
+                correct: 2
+            }
+        ];
+        
+        const essayQuestions = [
+            {
+                question: "Jelaskan perbedaan antara relasi dan fungsi dengan memberikan contoh masing-masing!",
+                answer: ""
+            },
+            {
+                question: "Tentukan domain dan range dari fungsi f(x) = √(x+3)!",
+                answer: ""
+            },
+            {
+                question: "Jika f(x) = 2x - 3 dan g(x) = x + 1, tentukan (f∘g)(x) dan (g∘f)(x)!",
+                answer: ""
+            },
+            {
+                question: "Berikan contoh penerapan fungsi linear dalam kehidupan sehari-hari!",
+                answer: ""
+            },
+            {
+                question: "Jelaskan apa yang dimaksud dengan korespondensi satu-satu dan berikan contohnya!",
+                answer: ""
+            }
+        ];
+        
+        // Shuffle answers
+        multipleChoiceQuestions.forEach(q => {
+            const correctAnswer = q.options[q.correct];
+            for (let i = q.options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+            }
+            q.correct = q.options.indexOf(correctAnswer);
+        });
+        
+        const allQuestions = [...multipleChoiceQuestions, ...essayQuestions];
+        
+        // ============================================
+        // VARIABEL ASSESSMENT
+        // ============================================
+        let currentQuestion = 0;
+        let answers = new Array(allQuestions.length).fill(null);
+        let participantData = {};
+        let assessmentCompleted = false;
+        let alreadySubmitted = false;
+        const PASSWORD = "matematika2026";
+        
+        // ============================================
+        // INISIALISASI KEAMANAN
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            setupSecurityMonitoring();
+            
+            // iOS fix: prevent zoom on input focus
+            document.querySelectorAll('input, textarea').forEach(input => {
+                input.addEventListener('focus', function() {
+                    document.body.style.zoom = '1';
+                    document.body.style.webkitTextSizeAdjust = '100%';
+                });
+            });
+            
+            // iOS keyboard fix
+            document.getElementById('passwordInput').addEventListener('click', function() {
+                this.focus();
+            });
+        });
+        
+        function setupSecurityMonitoring() {
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            window.addEventListener('blur', handleWindowBlur);
+            window.addEventListener('focus', handleWindowFocus);
+            window.addEventListener('pagehide', handlePageHide);
+            window.addEventListener('pageshow', handlePageShow);
+            window.addEventListener('beforeunload', handleBeforeUnload);
+            document.addEventListener('touchstart', function() {}, { passive: true });
+        }
+        
+        function handlePageHide() {
+            securitySession.blurCount++;
+            logSecurityEvent('PAGE_HIDE', 'iOS page hide detected');
+        }
+        
+        function handlePageShow() {
+            logSecurityEvent('PAGE_SHOW', 'iOS page show detected');
+        }
+        
+        function handleVisibilityChange() {
+            if (document.hidden) {
+                securitySession.tabSwitches++;
+                securitySession.blurCount++;
+                blurStartTime = new Date();
+                logSecurityEvent('TAB_SWITCH', 'Tab switched to background');
+                
+                if (securitySession.tabSwitches >= MAX_TAB_SWITCHES) {
+                    showViolationModal('Anda telah terlalu sering membuka tab lain.');
+                }
+                
+                checkSecurityViolation();
+            } else {
+                if (blurStartTime) {
+                    const blurDuration = new Date() - blurStartTime;
+                    if (blurDuration > securitySession.maxBlurTime) {
+                        securitySession.maxBlurTime = blurDuration;
+                    }
+                    logSecurityEvent('TAB_RESTORED', 'Tab restored after ' + blurDuration + 'ms');
+                    blurStartTime = null;
+                }
+            }
+        }
+        
+        function handleWindowBlur() {
+            securitySession.blurCount++;
+            blurStartTime = new Date();
+            logSecurityEvent('WINDOW_BLUR', 'Window lost focus');
+        }
+        
+        function handleWindowFocus() {
+            if (blurStartTime) {
+                const blurDuration = new Date() - blurStartTime;
+                if (blurDuration > securitySession.maxBlurTime) {
+                    securitySession.maxBlurTime = blurDuration;
+                }
+                logSecurityEvent('WINDOW_FOCUS', 'Window regained focus after ' + blurDuration + 'ms');
+                blurStartTime = null;
+            }
+        }
+        
+        function handleBeforeUnload(e) {
+            if (!assessmentCompleted && securitySession.isActive) {
+                e.preventDefault();
+                e.returnValue = '';
+                return 'Anda belum menyelesaikan assessment. Apakah Anda yakin ingin keluar?';
+            }
+        }
+        
+        function logSecurityEvent(type, details) {
+            const logEntry = {
+                timestamp: new Date().toISOString(),
+                eventType: type,
+                details: details,
+                sessionId: securitySession.sessionId,
+                tabSwitches: securitySession.tabSwitches,
+                blurCount: securitySession.blurCount,
+                violations: securitySession.violations
+            };
+            securitySession.violationLogs.push(logEntry);
+            if (DEBUG_MODE) console.log('[SECURITY LOG]', logEntry);
+        }
+        
+        function checkSecurityViolation() {
+            if (securitySession.tabSwitches > MAX_TAB_SWITCHES) {
+                securitySession.violations++;
+            }
+            if (securitySession.blurCount > MAX_BLUR_COUNT) {
+                securitySession.violations++;
+            }
+            if (securitySession.maxBlurTime > MAX_BLUR_TIME) {
+                securitySession.violations++;
+            }
+            
+            if (securitySession.violations >= MAX_VIOLATIONS) {
+                cancelAssessmentDueToViolation('Terlalu banyak pelanggaran keamanan terdeteksi');
+            }
+            
+            updateViolationCounter();
+        }
+        
+        function updateViolationCounter() {
+            const counter = document.getElementById('violationCounter');
+            if (counter) {
+                counter.textContent = `Pelanggaran: ${securitySession.violations}/${MAX_VIOLATIONS}`;
+            }
+        }
+        
+        function showSecurityOverlay() {
+            if (!securityOverlayShown) {
+                document.getElementById('securityOverlay').classList.add('active');
+                securityOverlayShown = true;
+            }
+        }
+        
+        function closeSecurityOverlay() {
+            document.getElementById('securityOverlay').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('securityStatus').classList.add('active');
+            }, 1000);
+        }
+        
+        function showViolationModal(message) {
+            if (!violationModalShown && securitySession.violations < MAX_VIOLATIONS) {
+                document.getElementById('violationMessage').textContent = message;
+                document.getElementById('remainingWarnings').textContent = MAX_VIOLATIONS - securitySession.violations;
+                document.getElementById('violationModal').style.display = 'flex';
+                violationModalShown = true;
+            }
+        }
+        
+        function closeViolationModal() {
+            document.getElementById('violationModal').style.display = 'none';
+            violationModalShown = false;
+        }
+        
+        function cancelAssessmentDueToViolation(reason) {
+            securitySession.isActive = false;
+            submitZeroScore(reason);
+        }
+        
+        function submitZeroScore(reason) {
+            if (!participantData.nisn) {
+                showViolationPage(reason);
+                return;
+            }
+            
+            const zeroScoreData = {
+                action: 'submitZeroScore',
+                participant: participantData,
+                securityFlags: {
+                    tabSwitches: securitySession.tabSwitches,
+                    blurCount: securitySession.blurCount,
+                    maxBlurTime: securitySession.maxBlurTime,
+                    violations: securitySession.violations,
+                    sessionId: securitySession.sessionId,
+                    browserInfo: securitySession.browserInfo
+                },
+                reason: reason
+            };
+            
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain',
+                },
+                body: JSON.stringify(zeroScoreData)
+            }).finally(() => {
+                showViolationPage(reason);
+            });
+        }
+        
+        function showViolationPage(reason) {
+            document.getElementById('violationReason').textContent = reason;
+            document.getElementById('questionPage').classList.remove('active');
+            document.getElementById('violationPage').classList.add('active');
+        }
+        
+        function generateSessionId() {
+            return 'sess_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        function getBrowserInfo() {
+            const ua = navigator.userAgent;
+            let browserName = 'Unknown';
+            if (ua.includes('iPhone') || ua.includes('iPad') || ua.includes('iPod')) browserName = 'Safari iOS';
+            else if (ua.includes('Chrome')) browserName = 'Chrome';
+            else if (ua.includes('Firefox')) browserName = 'Firefox';
+            else if (ua.includes('Safari')) browserName = 'Safari';
+            else if (ua.includes('Edge')) browserName = 'Edge';
+            return browserName + ' ' + navigator.platform;
+        }
+        
+        // ============================================
+        // FUNGSI ASSESSMENT
+        // ============================================
+        
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value.trim();
+            if (password === PASSWORD) {
+                document.getElementById('passwordPage').classList.remove('active');
+                document.getElementById('inputPage').classList.add('active');
+                setTimeout(showSecurityOverlay, 500);
+            } else {
+                alert('Password salah! Silakan coba lagi.');
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        }
+        
+        function checkParticipantStatus() {
+            const nisn = document.getElementById('nisn').value.trim();
+            if (!nisn) return;
+            
+            fetch(WEB_APP_URL + '?action=checkParticipantStatus&nisn=' + encodeURIComponent(nisn))
+                .then(response => response.json())
+                .then(data => {
+                    const statusDiv = document.getElementById('nisnStatus');
+                    if (data.alreadySubmitted) {
+                        statusDiv.style.display = 'block';
+                        statusDiv.style.background = '#f8d7da';
+                        statusDiv.style.borderColor = '#dc3545';
+                        statusDiv.innerHTML = `
+                            ❌ <strong>NISN sudah terdaftar!</strong><br>
+                            Anda sudah pernah mengerjakan assessment ini.<br>
+                            Skor sebelumnya: ${data.previousScore}<br>
+                            Tanggal: ${new Date(data.previousTimestamp).toLocaleString('id-ID')}
+                        `;
+                        alreadySubmitted = true;
+                    } else {
+                        statusDiv.style.display = 'block';
+                        statusDiv.style.background = '#d4edda';
+                        statusDiv.style.borderColor = '#28a745';
+                        statusDiv.innerHTML = `
+                            ✅ <strong>NISN tersedia</strong><br>
+                            Anda belum pernah mengerjakan assessment ini.
+                        `;
+                        alreadySubmitted = false;
+                    }
+                })
+                .catch(error => {
+                    console.log('Error checking status:', error);
+                });
+        }
+        
+        function startAssessment() {
+            const nama = document.getElementById('nama').value.trim();
+            const nisn = document.getElementById('nisn').value.trim();
+            const kelas = document.getElementById('kelas').value.trim();
+            
+            if (!nama || !nisn || !kelas) {
+                alert('Semua data harus diisi!');
+                return;
+            }
+            
+            if (alreadySubmitted) {
+                if (!confirm('⚠️ Peringatan:\nAnda sudah pernah mengerjakan assessment ini.\nSkor sebelumnya akan ditimpa.\nApakah Anda yakin ingin melanjutkan?')) {
+                    return;
+                }
+            }
+            
+            participantData = { nama, nisn, kelas };
+            
+            securitySession = {
+                sessionId: generateSessionId(),
+                startTime: new Date().toISOString(),
+                tabSwitches: 0,
+                blurCount: 0,
+                maxBlurTime: 0,
+                violations: 0,
+                violationLogs: [],
+                browserInfo: getBrowserInfo(),
+                isActive: true
+            };
+            
+            currentQuestion = 0;
+            answers = new Array(allQuestions.length).fill(null);
+            
+            document.getElementById('inputPage').classList.remove('active');
+            document.getElementById('questionPage').classList.add('active');
+            showQuestion(currentQuestion);
+            document.getElementById('securityStatus').classList.add('active');
+        }
+        
+        function showQuestion(index) {
+            const questionContainer = document.getElementById('questionContainer');
+            const progress = document.getElementById('progress');
+            const progressPercentage = ((index) / allQuestions.length) * 100;
+            progress.style.width = progressPercentage + '%';
+            
+            document.getElementById('prevBtn').style.display = index === 0 ? 'none' : 'block';
+            
+            if (index === allQuestions.length - 1) {
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('submitBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('submitBtn').classList.add('hidden');
+            }
+            
+            const question = allQuestions[index];
+            let html = `<h3>Soal ${index + 1} dari ${allQuestions.length}</h3>`;
+            html += `<div class="question-text">${question.question}</div>`;
+            
+            if (index < multipleChoiceQuestions.length) {
+                html += '<div class="options-container">';
+                question.options.forEach((option, i) => {
+                    const isChecked = answers[index] === i ? 'checked' : '';
+                    // RADIO BUTTON DITAMPILKAN LANGSUNG DI DEPAN OPSI (SESUAI PERMINTAAN)
+                    html += `
+                        <div class="option">
+                            <input type="radio" id="q${index}opt${i}" name="question${index}" value="${i}" ${isChecked} onchange="saveAnswer(${index}, ${i})">
+                            <span class="option-label">${option}</span>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            } else {
+                html += `
+                    <div class="essay-container">
+                        <textarea id="essay${index}" placeholder="Tulis jawaban Anda disini..." oninput="saveEssayAnswer(${index}, this.value)">${answers[index] || ''}</textarea>
+                    </div>
+                `;
+            }
+            
+            questionContainer.innerHTML = html;
+            
+            // iOS fix: pastikan radio buttons bisa diklik
+            setTimeout(() => {
+                document.querySelectorAll('.option').forEach(el => {
+                    el.addEventListener('touchend', function(e) {
+                        const radio = this.querySelector('input[type="radio"]');
+                        if (radio) {
+                            radio.checked = true;
+                            radio.dispatchEvent(new Event('change'));
+                        }
+                    }, { passive: true });
+                });
+            }, 100);
+        }
+        
+        function saveAnswer(questionIndex, optionIndex) {
+            answers[questionIndex] = optionIndex;
+        }
+        
+        function saveEssayAnswer(questionIndex, value) {
+            answers[questionIndex] = value;
+        }
+        
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        function nextQuestion() {
+            if (currentQuestion < allQuestions.length - 1) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        function submitAssessment() {
+            if (assessmentCompleted) {
+                alert('Anda hanya memiliki satu kesempatan untuk mengerjakan assessment ini!');
+                return;
+            }
+            
+            if (!securitySession.isActive) {
+                alert('Assessment telah dibatalkan karena pelanggaran keamanan.');
+                return;
+            }
+            
+            const unanswered = [];
+            for (let i = 0; i < multipleChoiceQuestions.length; i++) {
+                if (answers[i] === null) {
+                    unanswered.push(i + 1);
+                }
+            }
+            
+            if (unanswered.length > 0) {
+                const confirmSubmit = confirm(`⚠️ Peringatan:\nMasih ada ${unanswered.length} soal pilihan ganda yang belum dijawab (Soal: ${unanswered.join(', ')}).\nApakah tetap ingin mengirim?`);
+                if (!confirmSubmit) {
+                    return;
+                }
+            }
+            
+            if (!confirm('⚠️ KONFIRMASI AKHIR:\nAnda hanya memiliki SATU KALI kesempatan untuk mengerjakan assessment ini.\nSetelah dikirim, Anda tidak dapat mengerjakan ulang.\nApakah Anda yakin ingin mengirim jawaban sekarang?')) {
+                return;
+            }
+            
+            let score = 0;
+            let correctAnswers = 0;
+            for (let i = 0; i < multipleChoiceQuestions.length; i++) {
+                if (answers[i] === allQuestions[i].correct) {
+                    score += 1;
+                    correctAnswers++;
+                }
+            }
+            
+            const percentage = Math.round((score / multipleChoiceQuestions.length) * 100);
+            
+            const assessmentData = {
+                action: 'submitAssessment',
+                participant: participantData,
+                score: score,
+                percentage: percentage,
+                totalQuestions: multipleChoiceQuestions.length,
+                correctAnswers: correctAnswers,
+                answers: answers.slice(0, multipleChoiceQuestions.length),
+                essayAnswers: answers.slice(multipleChoiceQuestions.length),
+                securityFlags: {
+                    tabSwitches: securitySession.tabSwitches,
+                    blurCount: securitySession.blurCount,
+                    maxBlurTime: securitySession.maxBlurTime,
+                    violations: securitySession.violations,
+                    sessionId: securitySession.sessionId,
+                    browserInfo: securitySession.browserInfo
+                },
+                securityLogs: securitySession.violationLogs
+            };
+            
+            document.getElementById('questionPage').classList.remove('active');
+            document.getElementById('loadingPage').classList.add('active');
+            
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain',
+                },
+                body: JSON.stringify(assessmentData)
+            })
+            .then(() => {
+                setTimeout(() => {
+                    showResult(score, percentage, correctAnswers);
+                }, 1000);
+            })
+            .catch(error => {
+                showErrorPage('Gagal mengirim data', error.message || 'Kesalahan koneksi');
+            });
+        }
+        
+        function showResult(score, percentage, correctAnswers) {
+            document.getElementById('loadingPage').classList.remove('active');
+            document.getElementById('resultPage').classList.add('active');
+            document.getElementById('finalScore').textContent = percentage + '%';
+            document.getElementById('resultNama').textContent = participantData.nama;
+            document.getElementById('resultNisn').textContent = participantData.nisn;
+            document.getElementById('resultKelas').textContent = participantData.kelas;
+            document.getElementById('resultCorrect').textContent = correctAnswers;
+            
+            assessmentCompleted = true;
+            securitySession.isActive = false;
+            document.getElementById('securityStatus').classList.remove('active');
+        }
+        
+        function showErrorPage(message, details) {
+            document.getElementById('loadingPage').classList.remove('active');
+            document.getElementById('errorPage').classList.add('active');
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorDetails').textContent = details || 'Terjadi kesalahan yang tidak diketahui.';
+        }
+        
+        function retrySubmit() {
+            document.getElementById('errorPage').classList.remove('active');
+            document.getElementById('loadingPage').classList.add('active');
+            
+            let score = 0;
+            let correctAnswers = 0;
+            for (let i = 0; i < multipleChoiceQuestions.length; i++) {
+                if (answers[i] === allQuestions[i].correct) {
+                    score += 1;
+                    correctAnswers++;
+                }
+            }
+            
+            const percentage = Math.round((score / multipleChoiceQuestions.length) * 100);
+            
+            const assessmentData = {
+                action: 'submitAssessment',
+                participant: participantData,
+                score: score,
+                percentage: percentage,
+                totalQuestions: multipleChoiceQuestions.length,
+                correctAnswers: correctAnswers,
+                answers: answers.slice(0, multipleChoiceQuestions.length),
+                essayAnswers: answers.slice(multipleChoiceQuestions.length),
+                securityFlags: {
+                    tabSwitches: securitySession.tabSwitches,
+                    blurCount: securitySession.blurCount,
+                    maxBlurTime: securitySession.maxBlurTime,
+                    violations: securitySession.violations,
+                    sessionId: securitySession.sessionId,
+                    browserInfo: securitySession.browserInfo
+                },
+                securityLogs: securitySession.violationLogs
+            };
+            
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain',
+                },
+                body: JSON.stringify(assessmentData)
+            })
+            .then(() => {
+                showResult(score, percentage, correctAnswers);
+            })
+            .catch(error => {
+                showErrorPage('Gagal mengirim data', error.message || 'Kesalahan koneksi');
+            });
+        }
+        
+        function confirmReset() {
+            if (assessmentCompleted) {
+                if (confirm('⚠️ Peringatan:\nAnda sudah menyelesaikan assessment.\nSkor Anda telah tersimpan di sistem.\nApakah Anda yakin ingin kembali ke halaman awal?')) {
+                    location.reload();
+                }
+            } else {
+                location.reload();
+            }
+        }
+        
+        function viewSpreadsheet() {
+            const spreadsheetUrl = WEB_APP_URL
+                .replace('/macros/s/', '/spreadsheets/d/')
+                .replace('/exec', '/edit');
+            window.open(spreadsheetUrl, '_blank');
+        }
+        
+        // iOS keyboard fix
+        document.addEventListener('touchstart', function() {}, true);
+    </script>
+</body>
+</html>
